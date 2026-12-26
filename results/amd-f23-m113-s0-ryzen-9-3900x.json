@@ -1,0 +1,162 @@
+{
+  "cpu": {
+    "brand": "AMD Ryzen 9 3900X 12-Core Processor",
+    "vendor": "AuthenticAMD",
+    "family": 23,
+    "model": 113,
+    "stepping": 0
+  },
+  "cpus": 24,
+  "pairs": 24,
+  "mode": "rw",
+  "iters": 1000000,
+  "sources": [
+    "bare-metal"
+  ],
+  "tests": [
+    {
+      "name": "128",
+      "description": "16B aligned",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 24000000,
+      "pairs_torn": 0,
+      "pairs_total": 24
+    },
+    {
+      "name": "128u",
+      "description": "16B unaligned (crosses 32B)",
+      "result": "TORN",
+      "torn": 4854847,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        0,
+        12
+      ],
+      "worst_rate": 0.469746,
+      "example_masks": [
+        "0x0fff",
+        "0xf000"
+      ]
+    },
+    {
+      "name": "128s",
+      "description": "16B cacheline split (crosses 64B)",
+      "result": "TORN",
+      "torn": 7562158,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        0,
+        12
+      ],
+      "worst_rate": 0.975809,
+      "example_masks": [
+        "0x00ff",
+        "0xff00"
+      ]
+    },
+    {
+      "name": "128p",
+      "description": "16B page split (crosses 4KiB)",
+      "result": "TORN",
+      "torn": 9447201,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        22,
+        23
+      ],
+      "worst_rate": 0.778692,
+      "example_masks": [
+        "0x00ff",
+        "0xff00"
+      ]
+    },
+    {
+      "name": "256",
+      "description": "32B aligned",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 24000000,
+      "pairs_torn": 0,
+      "pairs_total": 24
+    },
+    {
+      "name": "256u",
+      "description": "32B unaligned (crosses 32B)",
+      "result": "TORN",
+      "torn": 4277376,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        0,
+        12
+      ],
+      "worst_rate": 0.450283,
+      "example_masks": [
+        "0x00000fff",
+        "0xfffff000"
+      ]
+    },
+    {
+      "name": "256s",
+      "description": "32B cacheline split (crosses 64B)",
+      "result": "TORN",
+      "torn": 6393195,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        0,
+        12
+      ],
+      "worst_rate": 0.881473,
+      "example_masks": [
+        "0x0000ffff",
+        "0xffff0000"
+      ]
+    },
+    {
+      "name": "256p",
+      "description": "32B page split (crosses 4KiB)",
+      "result": "TORN",
+      "torn": 9333524,
+      "samples": 24000000,
+      "pairs_torn": 24,
+      "pairs_total": 24,
+      "worst_pair": [
+        22,
+        23
+      ],
+      "worst_rate": 0.968402,
+      "example_masks": [
+        "0x0000ffff",
+        "0xffff0000"
+      ]
+    },
+    {
+      "name": "512",
+      "description": "64B aligned",
+      "result": "SKIP",
+      "requires": "AVX-512F + AVX-512BW"
+    },
+    {
+      "name": "512s",
+      "description": "64B cacheline split (crosses 64B)",
+      "result": "SKIP",
+      "requires": "AVX-512F + AVX-512BW"
+    },
+    {
+      "name": "512p",
+      "description": "64B page split (crosses 4KiB)",
+      "result": "SKIP",
+      "requires": "AVX-512F + AVX-512BW"
+    }
+  ]
+}

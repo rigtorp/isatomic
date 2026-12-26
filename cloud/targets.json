@@ -1,0 +1,136 @@
+{
+  "defaults": {
+    "aws_region": "us-east-1",
+    "gcp_zone": "us-central1-a",
+    "ssh_user_aws": "ubuntu",
+    "ssh_user_gcp": "ubuntu"
+  },
+  "targets": [
+    {
+      "name": "aws-intel-skylake-c5",
+      "provider": "aws",
+      "instance_type": "c5.xlarge",
+      "vendor": "Intel",
+      "microarchitecture": "Skylake-SP / Cascade Lake",
+      "vcpus": 4,
+      "notes": "AVX-512 (dual FMA on some models)"
+    },
+    {
+      "name": "aws-intel-icelake-c6i",
+      "provider": "aws",
+      "instance_type": "c6i.xlarge",
+      "vendor": "Intel",
+      "microarchitecture": "Ice Lake-SP (Xeon 8375C)",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "aws-intel-sapphirerapids-c7i",
+      "provider": "aws",
+      "instance_type": "c7i.xlarge",
+      "vendor": "Intel",
+      "microarchitecture": "Sapphire Rapids (Xeon 8488C)",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "aws-intel-graniterapids-c8i",
+      "provider": "aws",
+      "instance_type": "c8i.xlarge",
+      "vendor": "Intel",
+      "microarchitecture": "Granite Rapids (Xeon 6)",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "aws-amd-rome-c5a",
+      "provider": "aws",
+      "instance_type": "c5a.xlarge",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 2 (EPYC 7R32 Rome)",
+      "vcpus": 4,
+      "notes": "AVX2 only (no AVX-512)"
+    },
+    {
+      "name": "aws-amd-milan-c6a",
+      "provider": "aws",
+      "instance_type": "c6a.xlarge",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 3 (EPYC 7R13 Milan)",
+      "vcpus": 4,
+      "notes": "AVX2 only (no AVX-512)"
+    },
+    {
+      "name": "aws-amd-genoa-c7a",
+      "provider": "aws",
+      "instance_type": "c7a.xlarge",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 4 (EPYC 9R14 Genoa)",
+      "vcpus": 4,
+      "notes": "AVX-512 (256-bit double-pumped)"
+    },
+    {
+      "name": "aws-amd-turin-c8a",
+      "provider": "aws",
+      "instance_type": "c8a.xlarge",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 5 (EPYC 9R45 Turin)",
+      "vcpus": 4,
+      "notes": "Full 512-bit AVX-512"
+    },
+    {
+      "name": "gcp-intel-cascadelake-c2",
+      "provider": "gcp",
+      "machine_type": "c2-standard-4",
+      "vendor": "Intel",
+      "microarchitecture": "Cascade Lake",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "gcp-intel-sapphirerapids-c3",
+      "provider": "gcp",
+      "machine_type": "c3-standard-4",
+      "vendor": "Intel",
+      "microarchitecture": "Sapphire Rapids",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "gcp-intel-graniterapids-c4",
+      "provider": "gcp",
+      "machine_type": "c4-standard-4",
+      "vendor": "Intel",
+      "microarchitecture": "Granite Rapids",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "gcp-amd-milan-n2d",
+      "provider": "gcp",
+      "machine_type": "n2d-standard-4",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 3 (EPYC Milan / Rome)",
+      "vcpus": 4,
+      "notes": "AVX2 only (no AVX-512)"
+    },
+    {
+      "name": "gcp-amd-genoa-c3d",
+      "provider": "gcp",
+      "machine_type": "c3d-standard-4",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 4 (EPYC Genoa)",
+      "vcpus": 4,
+      "notes": "AVX-512"
+    },
+    {
+      "name": "gcp-amd-turin-c4d",
+      "provider": "gcp",
+      "machine_type": "c4d-standard-4",
+      "vendor": "AMD",
+      "microarchitecture": "Zen 5 (EPYC Turin)",
+      "vcpus": 4,
+      "notes": "Full 512-bit AVX-512"
+    }
+  ]
+}
