@@ -14,3 +14,12 @@ repos:
     hooks:
       - id: clang-format
         types_or: [c++, c]
+
+  - repo: local
+    hooks:
+      - id: check-results
+        name: validate results/ and README.md table
+        entry: python3 results/update.py --check
+        language: system
+        pass_filenames: false
+        files: ^(results/|README\.md$)

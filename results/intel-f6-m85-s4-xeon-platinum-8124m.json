@@ -1,0 +1,171 @@
+{
+  "cpu": {
+    "brand": "Intel(R) Xeon(R) Platinum 8124M CPU @ 3.00GHz",
+    "vendor": "GenuineIntel",
+    "family": 6,
+    "model": 85,
+    "stepping": 4
+  },
+  "cpus": 4,
+  "pairs": 4,
+  "mode": "rw",
+  "iters": 1000000,
+  "sources": [
+    "aws:c5.xlarge"
+  ],
+  "tests": [
+    {
+      "name": "128",
+      "description": "16B aligned",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 4000000,
+      "pairs_torn": 0,
+      "pairs_total": 4
+    },
+    {
+      "name": "128u",
+      "description": "16B unaligned (crosses 32B)",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 4000000,
+      "pairs_torn": 0,
+      "pairs_total": 4
+    },
+    {
+      "name": "128s",
+      "description": "16B cacheline split (crosses 64B)",
+      "result": "TORN",
+      "torn": 97908,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        0,
+        2
+      ],
+      "worst_rate": 0.096452,
+      "example_masks": [
+        "0x00ff",
+        "0xff00"
+      ]
+    },
+    {
+      "name": "128p",
+      "description": "16B page split (crosses 4KiB)",
+      "result": "TORN",
+      "torn": 4514,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        0,
+        2
+      ],
+      "worst_rate": 0.004263,
+      "example_masks": [
+        "0x00ff",
+        "0xff00"
+      ]
+    },
+    {
+      "name": "256",
+      "description": "32B aligned",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 4000000,
+      "pairs_torn": 0,
+      "pairs_total": 4
+    },
+    {
+      "name": "256u",
+      "description": "32B unaligned (crosses 32B)",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 4000000,
+      "pairs_torn": 0,
+      "pairs_total": 4
+    },
+    {
+      "name": "256s",
+      "description": "32B cacheline split (crosses 64B)",
+      "result": "TORN",
+      "torn": 81053,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        0,
+        2
+      ],
+      "worst_rate": 0.071149,
+      "example_masks": [
+        "0x0000ffff",
+        "0xffff0000"
+      ]
+    },
+    {
+      "name": "256p",
+      "description": "32B page split (crosses 4KiB)",
+      "result": "TORN",
+      "torn": 7174,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        0,
+        2
+      ],
+      "worst_rate": 0.006999,
+      "example_masks": [
+        "0x0000ffff",
+        "0xffff0000"
+      ]
+    },
+    {
+      "name": "512",
+      "description": "64B aligned",
+      "result": "ATOMIC",
+      "torn": 0,
+      "samples": 4000000,
+      "pairs_torn": 0,
+      "pairs_total": 4
+    },
+    {
+      "name": "512s",
+      "description": "64B cacheline split (crosses 64B)",
+      "result": "TORN",
+      "torn": 66757,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        0,
+        2
+      ],
+      "worst_rate": 0.065706,
+      "example_masks": [
+        "0x00000000ffffffff",
+        "0xffffffff00000000"
+      ]
+    },
+    {
+      "name": "512p",
+      "description": "64B page split (crosses 4KiB)",
+      "result": "TORN",
+      "torn": 264,
+      "samples": 4000000,
+      "pairs_torn": 4,
+      "pairs_total": 4,
+      "worst_pair": [
+        2,
+        3
+      ],
+      "worst_rate": 8.3e-05,
+      "example_masks": [
+        "0x00000000ffffffff",
+        "0xffffffff00000000"
+      ]
+    }
+  ]
+}

@@ -4,3 +4,6 @@ cmake-build-*
 .idea/
 .vscode/
 CMakeUserPresets.json
+cloud/results/
+/result
+__pycache__/
